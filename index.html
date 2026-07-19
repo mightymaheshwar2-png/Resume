@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maheshwar Pratap Tiwari — Business Analyst</title>
+<meta name="description" content="Personal resume site for Maheshwar Pratap Tiwari, business analyst.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --ink:        #1A2130;
+  --paper:      #F3F4F1;
+  --card:       #FFFFFF;
+  --teal:       #1F6F64;
+  --teal-dark:  #144F47;
+  --gold:       #C9A227;
+  --slate:      #5B6470;
+  --line:       #DDE0DA;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  --sidebar-width: 280px;
+  --content-max: 760px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.15;
+}
+
+p { margin: 0; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul { list-style: none; margin: 0; padding: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: var(--ink);
+  color: var(--paper);
+  border-right: 1px solid var(--line);
+}
+
+.sidebar__inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 2.5rem 2rem;
+}
+
+.id-card__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.id-card__name {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.id-card__role {
+  margin-top: 0.35rem;
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+.id-card__location {
+  margin-top: 0.9rem;
+  color: #A9B0BC;
+  font-size: 0.85rem;
+}
+
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 3rem;
+}
+
+.side-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0;
+  color: #C7CCD3;
+  font-size: 0.95rem;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.side-nav__link:hover,
+.side-nav__link:focus-visible {
+  color: #fff;
+  border-bottom-color: var(--gold);
+}
+
+.side-nav__tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--teal);
+  width: 1.4rem;
+}
+
+.sidebar__socials {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #2B3444;
+}
+
+.sidebar__socials a {
+  color: #A9B0BC;
+  transition: color 0.15s ease;
+}
+
+.sidebar__socials a:hover,
+.sidebar__socials a:focus-visible {
+  color: var(--gold);
+}
+
+.mobile-bar {
+  display: none;
+}
+
+.content {
+  padding: 4.5rem 3rem 3rem;
+  max-width: 980px;
+}
+
+.section {
+  max-width: var(--content-max);
+  padding-bottom: 4.5rem;
+  margin-bottom: 4.5rem;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 2rem;
+}
+
+.section--contact {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--teal);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+
+.section__title {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+}
+
+.lede {
+  font-size: 1.05rem;
+  color: var(--slate);
+  max-width: 58ch;
+}
+
+.stat-row {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat__num {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 600;
+  color: var(--teal-dark);
+}
+
+.stat__label {
+  font-size: 0.85rem;
+  color: var(--slate);
+  margin-top: 0.2rem;
+  max-width: 14ch;
+}
+
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem 2.5rem;
+  margin-top: 1.5rem;
+}
+
+.skill-group__title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.9rem;
+  font-family: var(--font-body);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 3px;
+}
+
+.tag-list--sm .tag { font-size: 0.72rem; padding: 0.28rem 0.55rem; }
+
+.tag--ghost {
+  background: transparent;
+  color: var(--slate);
+  border-color: var(--line);
+}
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.project-card {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1.75rem;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.project-card:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.project-card__date {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--gold);
+}
+
+.project-card__title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.project-card__desc {
+  color: var(--slate);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  max-width: 60ch;
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.contact-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1rem 1.4rem;
+  min-width: 200px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.contact-link:hover,
+.contact-link:focus-visible {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.contact-link__label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--teal);
+  letter-spacing: 0.03em;
+}
+
+.contact-link__value {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.footer {
+  margin-top: 3.5rem;
+  color: var(--slate);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--ink);
+    color: #fff;
+    padding: 1rem 1.25rem;
+  }
+
+  .mobile-bar__mark {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .mobile-bar__toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: none;
+    border: none;
+    padding: 0.4rem;
+    cursor: pointer;
+  }
+
+  .mobile-bar__toggle span {
+    width: 22px;
+    height: 2px;
+    background: #fff;
+    display: block;
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 25% 0 0;
+    height: 100vh;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    z-index: 30;
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .content {
+    padding: 2.5rem 1.5rem 2.5rem;
+  }
+
+  .skill-groups {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .stat-row {
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    inset: 0 15% 0 0;
+  }
+
+  .contact-link {
+    min-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .project-card, .contact-link, .side-nav__link, .sidebar {
+    transition: none;
+  }
+}
+
+</style>
+</head>
+<body>
+
+  <header class="mobile-bar">
+    <span class="mobile-bar__mark">MPT</span>
+    <button class="mobile-bar__toggle" id="navToggle" aria-expanded="false" aria-controls="sidebar">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__inner">
+        <div class="id-card">
+          <div class="id-card__mark">MPT</div>
+          <h1 class="id-card__name">Maheshwar Pratap Tiwari</h1>
+          <p class="id-card__role">Business Analyst</p>
+          <p class="id-card__location">Based in Gorakhpur, India &middot; open to remote</p>
+        </div>
+
+        <nav class="side-nav" aria-label="Section navigation">
+          <a href="#about" class="side-nav__link">
+            <span class="side-nav__tag">01</span> About
+          </a>
+          <a href="#skills" class="side-nav__link">
+            <span class="side-nav__tag">02</span> Skills
+          </a>
+          <a href="#projects" class="side-nav__link">
+            <span class="side-nav__tag">03</span> Projects
+          </a>
+          <a href="#contact" class="side-nav__link">
+            <span class="side-nav__tag">04</span> Contact
+          </a>
+        </nav>
+
+        <div class="sidebar__socials">
+          <a href="https://github.com/maheshwarpratap" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/maheshwarpratap" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:maheshwar.tiwari@example.com">Email</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+
+      <section id="about" class="section section--about">
+        <p class="eyebrow">Resume &middot; est. 2024</p>
+        <h2 class="section__title">I build dashboards that feel interactive as well as attractive.</h2>
+        <p class="lede">
+          I'm a business analyst who spends most days turning tangled sales sheets into
+          interactive and accessible dashboards. Two years working with companies taught me that exponential growth
+          is mostly good decisions made early, and accurate forecasting which leads to correct decisions.
+        </p>
+        <div class="stat-row">
+          <div class="stat">
+            <span class="stat__num">1</span>
+            <span class="stat__label">year of shipping milk based products</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">2</span>
+            <span class="stat__label">dashboards built from scratch</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="section section--skills">
+        <p class="eyebrow">02 &middot; Capabilities</p>
+        <h2 class="section__title">Skills &amp; tools</h2>
+
+        <div class="skill-groups">
+          <div class="skill-group">
+            <h3 class="skill-group__title">Languages</h3>
+            <ul class="tag-list">
+              <li class="tag">HTML</li>
+              <li class="tag">CSS</li>
+              <li class="tag">Python</li>
+              <li class="tag">MySQL</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-group__title">Frameworks &amp; Libraries</h3>
+            <ul class="tag-list">
+              <li class="tag">React</li>
+              <li class="tag">Numpy</li>
+              <li class="tag">Pandas</li>
+              <li class="tag">Matplotlib</li>
+              <li class="tag">Seaborn</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-group__title">Toolset</h3>
+            <ul class="tag-list">
+              <li class="tag">Figma</li>
+              <li class="tag">Framer</li>
+              <li class="tag">Git</li>
+              <li class="tag">PowerBI</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-group__title">Spoken Languages</h3>
+            <ul class="tag-list">
+              <li class="tag">German</li>
+              <li class="tag">Hindi</li>
+              <li class="tag">Japanese</li>
+              <li class="tag">English</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section section--projects">
+        <p class="eyebrow">03 &middot; Selected work</p>
+        <h2 class="section__title">Projects</h2>
+
+        <div class="project-list">
+
+          <article class="project-card">
+            <div class="project-card__meta">
+              <span class="project-card__date">2026</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Sales Dashboard — Greater Noida Startup</h3>
+              <p class="project-card__desc">
+                Analysed and created 3 visually interactive dashboards for a
+                Greater Noida based startup covering their last year of sales.
+              </p>
+              <ul class="tag-list tag-list--sm">
+                <li class="tag tag--ghost">MS Excel</li>
+                <li class="tag tag--ghost">MySQL</li>
+                <li class="tag tag--ghost">Power BI</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card__meta">
+              <span class="project-card__date">2025</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Fieldwork — Creating a venture</h3>
+              <p class="project-card__desc">
+                Built a small milk venture with an investment of 1 lakh rupees and earned a
+                profit of 50 thousand rupees within 6 months.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="contact" class="section section--contact">
+        <p class="eyebrow">04 &middot; Get in touch</p>
+        <h2 class="section__title">Let's work together</h2>
+        <p class="lede">
+          I'm currently analysing businesses for their further development and investing in
+          the crypto market.
+        </p>
+
+       <div class="contact-row">
+  <a class="contact-link" href="mailto:mightymaheshwar2@gmail.com">
+    <span class="contact-link__label">Email</span>
+    <span class="contact-link__value">mightymaheshwar2@gmail.com</span>
+  </a>
+  <a class="contact-link" href="https://www.linkedin.com/in/maheshwar-pratap-55b892275/?skipRedirect=true" target="_blank" rel="noopener">
+    <span class="contact-link__label">LinkedIn</span>
+    <span class="contact-link__value">https://www.linkedin.com/in/maheshwar-pratap-55b892275</span>
+  </a>
+  <a class="contact-link" href="https://github.com/mightymaheshwar2-png" target="_blank" rel="noopener">
+    <span class="contact-link__label">GitHub</span>
+    <span class="contact-link__value">https://github.com/mightymaheshwar2-png</span>
+  </a>
+</div>
+
+
+        <footer class="footer">
+          <p>&copy; Demo Resume for IIM submission. Built with HTML &amp; CSS.</p>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>
